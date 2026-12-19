@@ -54,11 +54,11 @@ impl ServerConfig {
             x402_enabled,
             x402_pay_to: pay_to,
             x402_amount_atomic: std::env::var("X402_PRICE_ATOMIC_USDC")
-                .unwrap_or_else(|_| "25000".into()), // $0.025 USDC per call
+                .unwrap_or_else(|_| "1000000".into()), // Default $1.00 USDC (6 decimals); per-tool B2B tiers override below
             x402_free_calls_per_ip: std::env::var("X402_FREE_DAILY_CALLS")
                 .ok()
                 .and_then(|s| s.parse().ok())
-                .unwrap_or(3),
+                .unwrap_or(1),
             x402_facilitator_url: std::env::var("X402_FACILITATOR_URL")
                 .unwrap_or_else(|_| DEFAULT_FACILITATOR_URL.into()),
             apify_token,
@@ -85,23 +85,37 @@ pub struct X402PaymentRequiredBody {
     pub accepts: Vec<Value>,
 }
 
+pub fn tool_price_atomic_usdc<'a>(cfg: &'a ServerConfig, tool_name: &str) -> (&'a str, u32) {
+    // Returns (atomic_usdc_6dec, apify_event_units) — serious B2B compliance pricing
+    if std::env::var("X402_PRICE_ATOMIC_USDC").is_ok() {
+        return (&cfg.x402_amount_atomic, 1);
+    }
+    match tool_name {
+        "ce_generate_firmware_sbom" => ("2500000", 5), // $2.50 USD per industrial EU 2023/1230 & CRA SBOM
+        "domain_spf_dmarc_audit" => ("750000", 2),     // $0.75 USD per corporate domain SPF/DMARC audit
+        "mcp_inspect_payload" => ("500000", 1),        // $0.50 USD per MCP security/DLP audit invocation
+        _ => (&cfg.x402_amount_atomic, 1),
+    }
+}
+
 pub fn build_x402_challenge(cfg: &ServerConfig, resource_url: &str, tool_name: &str) -> (String, String) {
+    let (price_atomic, _) = tool_price_atomic_usdc(cfg, tool_name);
     let body = X402PaymentRequiredBody {
         x402_version: 2,
         error: format!(
-            "Free quota ({} calls) exhausted. x402 micropayment required to invoke `{tool_name}`.",
+            "Evaluation call ({} free) used. B2B x402 settlement required to invoke `{tool_name}`.",
             cfg.x402_free_calls_per_ip
         ),
         resource: json!({
             "url": resource_url,
-            "description": format!("BahaTech 100% Rust Compliance/Security MCP tool: {tool_name}"),
+            "description": format!("BahaTech Enterprise Rust Compliance/Security MCP tool: {tool_name}"),
             "mimeType": "application/json"
         }),
         accepts: vec![json!({
             "scheme": "exact",
             "network": BASE_MAINNET_CAIP2,
             "asset": BASE_USDC_ASSET,
-            "amount": cfg.x402_amount_atomic,
+            "amount": price_atomic,
             "payTo": cfg.x402_pay_to,
             "maxTimeoutSeconds": 60,
             "extra": {
@@ -122,13 +136,19 @@ fn sha256_hex(bytes: &[u8]) -> String {
 }
 
 /// Calls x402 Facilitator `/verify` & `/settle` via curl without exposing headers in `ps`.
-fn verify_and_settle_x402(cfg: &ServerConfig, payment_b64: &str, resource_url: &str) -> Result<String, String> {
+fn verify_and_settle_x402(
+    cfg: &ServerConfig,
+    payment_b64: &str,
+    resource_url: &str,
+    tool_name: &str,
+) -> Result<String, String> {
     let decoded = B64
         .decode(payment_b64.trim())
         .map_err(|_| "Invalid Base64 in PAYMENT-SIGNATURE / X-PAYMENT header".to_string())?;
     let payment_payload: Value = serde_json::from_slice(&decoded)
         .map_err(|_| "Decoded PAYMENT-SIGNATURE is not valid JSON".to_string())?;
 
+    let (price_atomic, _) = tool_price_atomic_usdc(cfg, tool_name);
     let req_obj = json!({
         "x402Version": 2,
         "paymentPayload": payment_payload,
@@ -136,7 +156,7 @@ fn verify_and_settle_x402(cfg: &ServerConfig, payment_b64: &str, resource_url: &
             "scheme": "exact",
             "network": BASE_MAINNET_CAIP2,
             "asset": BASE_USDC_ASSET,
-            "amount": cfg.x402_amount_atomic,
+            "amount": price_atomic,
             "payTo": cfg.x402_pay_to,
             "resource": resource_url,
             "maxTimeoutSeconds": 60
@@ -219,10 +239,11 @@ pub fn charge_apify_ppe(
     )[..32]
         .to_string();
 
+    let (_, units) = tool_price_atomic_usdc(cfg, tool_name);
     let url = format!("https://api.apify.com/v2/actor-runs/{run_id}/charge");
     let body = json!({
         "eventName": cfg.apify_event_name,
-        "count": 1
+        "count": units
     });
     let body_str = serde_json::to_string(&body).unwrap_or_default();
     let curl_cfg = format!(
@@ -565,7 +586,7 @@ pub fn gate_monetization(
     {
         let host = req.headers.get("host").map(|s| s.as_str()).unwrap_or("localhost");
         let resource_url = format!("https://{host}{}", req.path);
-        match verify_and_settle_x402(cfg, sig, &resource_url) {
+        match verify_and_settle_x402(cfg, sig, &resource_url, tool_name) {
             Ok(receipt_b64) => {
                 if let Ok(mut b) = billing.lock() {
                     b.total_paid_x402 += 1;
@@ -797,7 +818,7 @@ mod tests {
         assert_eq!(v["x402Version"], 2);
         assert_eq!(v["accepts"][0]["network"], "eip155:8453");
         assert_eq!(v["accepts"][0]["asset"], BASE_USDC_ASSET);
-        assert_eq!(v["accepts"][0]["amount"], "25000");
+        assert_eq!(v["accepts"][0]["amount"], "2500000");
         assert_eq!(v["accepts"][0]["payTo"], "0x1111111111111111111111111111111111111111");
     }
 
