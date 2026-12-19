@@ -1,15 +1,54 @@
 # 🦀 BahaTech x402 & Apify Standby Compliance MCP Server (`100% Rust`)
 
-Unified Streamable-HTTP Model Context Protocol (`/mcp`) server monetized simultaneously via:
+[![bahatech-x402-apify MCP server](https://glama.ai/mcp/servers/Bahadirtash/bahatech-x402-apify/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/bahatech-x402-apify)
 
-1. **x402 v2 Protocol (`HTTP 402 Payment Required` + Base USDC `eip155:8453`):** Allows `1` single evaluation call per IP (`X402_FREE_DAILY_CALLS=1` for directory health checks), then enforces **enterprise B2B per-audit pricing** (`$2.50 USDC` for `ce_generate_firmware_sbom`, `$0.75 USDC` for `domain_spf_dmarc_audit`, `$0.50 USDC` for `mcp_inspect_payload`).
-2. **Apify Store Standby Pay-Per-Event (`POST /v2/actor-runs/:runId/charge`):** Responds to Apify Standby readiness probes (`GET /`) and bills tiered units (`1x` to `5x` `$0.50` base unit = `$0.50 – $2.50` per audit, `80%` net developer payout, `$0` out-of-pocket infra).
+Unified 100% Pure Rust Streamable-HTTP Model Context Protocol (`POST /mcp`) server monetized simultaneously via **x402 v2 (`HTTP 402 Payment Required` on Base Mainnet USDC `eip155:8453`)** and **Apify Store Standby Pay-Per-Event (`80%` developer revenue share)**.
 
-## Exported MCP Tools (`POST /mcp`)
-- `mcp_inspect_payload` — Sub-millisecond AI Agent DLP & indirect prompt-injection RCE firewall.
-- `ce_generate_firmware_sbom` — EU Machinery Regulation `(EU) 2023/1230` & Cyber Resilience Act `(CRA)` CycloneDX `1.5` PLC/HMI SBOM generator.
-- `domain_spf_dmarc_audit` — Live SPF/DMARC email-spoofing & GDPR/KVKK posture auditor.
+## 🌐 Live 24/7 Production Endpoint (Zero Setup)
 
-## Deploy
-- **Apify Store:** Import this repository in Apify Console (`Actors -> Create new -> Link Git repository`), enable **Standby Mode**, and set Pay-Per-Event `cyber_compliance_audit` base unit to **`$0.50/unit`** (automatically bills `$2.50` per EU CRA SBOM, `$1.00` per Domain Audit, `$0.50` per DLP Security Check).
-- **x402 Standalone / Cloudflare / Fly.io:** Set `X402_PAY_TO_WALLET=0xYourBaseWalletAddress` and `X402_ENABLED=1`.
+Connect any MCP client (Claude Code, Cursor, Windsurf, x402-fetch, Coinbase AgentKit) directly to our 24/7 Cloud Run Rust endpoint:
+
+- **Streamable-HTTP MCP URL:** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
+- **Discovery Manifests:**
+  - `https://omni.bahatechsoftware.com/.well-known/mcp.json`
+  - `https://omni.bahatechsoftware.com/.well-known/x402.json`
+- **Glama MCP Inspector:** https://glama.ai/mcp/servers/Bahadirtash/bahatech-x402-apify
+- **Enterprise Web Studios & Lifetime Licenses:** https://omni.bahatechsoftware.com/
+
+```json
+{
+  "mcpServers": {
+    "bahatech-compliance-x402": {
+      "url": "https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp"
+    }
+  }
+}
+```
+
+## 💰 Dual Machine-to-Machine Billing Rails
+
+1. **x402 v2 Protocol (`HTTP 402 Payment Required` + Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913`):**
+   - Allows `1` free evaluation call per IP (`X402_FREE_DAILY_CALLS=1`), then returns standard `x402Version: 2` `PAYMENT-REQUIRED` headers settling directly on Base Mainnet (`eip155:8453`).
+2. **Apify Store Standby Pay-Per-Event (`POST /v2/actor-runs/:runId/charge`):**
+   - Pre-configured `.actor/actor.json` (`usesStandbyMode: true`, `webServerMcpPath: "/mcp"`) billing `1x`–`5x` event units per compliance audit.
+
+## 🛠️ Exported Enterprise MCP Tools (`POST /mcp`)
+
+| Tool | x402 Tier | Description |
+|---|---|---|
+| `ce_generate_firmware_sbom` | `$2.50 USDC` | Generates EU Machinery Regulation `(EU) 2023/1230` (effective Jan 20, 2027) & EU Cyber Resilience Act `(CRA)` CycloneDX `1.5` firmware SBOM. |
+| `kasakalkan_pdf_iban_forensics` | `$1.00 USDC` | Validates ISO-13616 Mod-97 international IBANs and detects Business Email Compromise (BEC) lookalike sender domains. |
+| `domain_spf_dmarc_audit` | `$0.75 USDC` | Audits corporate domain SPF & DMARC DNS posture for GDPR/KVKK email-spoofing risk. |
+| `mcp_inspect_payload` | `$0.50 USDC` | Sub-millisecond AI Agent DLP secret redaction & indirect prompt-injection RCE firewall. |
+
+## 🚀 Self-Host or Deploy to Apify Store
+
+- **Apify Store:** Import `https://github.com/Bahadirtash/bahatech-x402-apify` in Apify Console (`Actors -> Create new -> Link Git repository`), enable **Standby Mode**, and set Pay-Per-Event `cyber_compliance_audit` base unit to `$0.50`.
+- **Standalone Rust Binary:**
+  ```bash
+  cargo build --release
+  X402_PAY_TO_WALLET=0xYourBaseWallet X402_ENABLED=1 ./target/release/bahatech-x402-apify
+  ```
+
+## License
+MIT — Built by [BahaTech Software LLC](https://omni.bahatechsoftware.com/).
