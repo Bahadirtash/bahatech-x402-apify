@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "bahatech-cyber-compliance-mcp",
+  "title": "RustMCP-Guard & EU CRA SBOM Compliance MCP Server (100% Rust)",
+  "description": "Sub-millisecond 100% Rust Standby MCP Server & REST API for AI Agent DLP/Prompt-Injection Firewalling, EU 2023/1230 & Cyber Resilience Act (CRA) PLC/HMI CycloneDX 1.5 SBOM generation, and Domain SPF/DMARC Attack-Surface Auditing.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "rust-standby-mcp"
+  },
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp"
+}

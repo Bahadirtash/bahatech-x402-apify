@@ -1,0 +1,26 @@
+{
+  "title": "BahaTech Cyber & EU CRA Compliance MCP Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Execution Mode",
+      "type": "string",
+      "description": "Run once on input JSON or serve Standby Streamable-HTTP MCP on /mcp",
+      "default": "standby",
+      "enum": ["standby", "batch_domain_audit", "batch_sbom_audit"]
+    },
+    "targetDomain": {
+      "title": "Target Domain (for SPF/DMARC Audit)",
+      "type": "string",
+      "description": "Optional domain to audit in batch mode",
+      "editor": "textfield"
+    },
+    "plcHmiStack": {
+      "title": "PLC / HMI Firmware Stack (for EU 2023/1230 CRA SBOM)",
+      "type": "string",
+      "description": "e.g. Siemens S7-1500 + Weintek HMI + FreeRTOS",
+      "editor": "textfield"
+    }
+  }
+}
