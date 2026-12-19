@@ -12,9 +12,18 @@
   "usesStandbyMode": true,
   "webServerMcpPath": "/mcp",
   "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
   "output": {
     "actorOutputSchemaVersion": 1,
-    "title": "Standby MCP Compliance & Security Server Output",
-    "properties": {}
+    "title": "EU CRA CycloneDX SBOM & Security Audit Dataset",
+    "properties": {
+      "auditResults": {
+        "type": "string",
+        "title": "Compliance & Security Audit Results",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
   }
 }

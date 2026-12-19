@@ -1,0 +1,64 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "auditType": {
+        "type": "string",
+        "description": "Compliance & security audit execution mode"
+      },
+      "targetDomain": {
+        "type": "string",
+        "description": "Audited corporate domain for SPF/DMARC posture"
+      },
+      "hasSpf": {
+        "type": "boolean",
+        "description": "Whether a valid v=spf1 DNS record is published"
+      },
+      "hasDmarcEnforce": {
+        "type": "boolean",
+        "description": "Whether DMARC p=quarantine or p=reject is enforced"
+      },
+      "plcHmiStack": {
+        "type": "string",
+        "description": "Industrial PLC / HMI / RTOS firmware stack audited"
+      },
+      "cyclonedxSpecVersion": {
+        "type": "string",
+        "description": "Emitted CycloneDX SBOM specification version"
+      },
+      "componentCount": {
+        "type": "integer",
+        "description": "Number of firmware components extracted into CycloneDX SBOM"
+      },
+      "euCraComplianceReady": {
+        "type": "boolean",
+        "description": "EU Cyber Resilience Act & EU 2023/1230 Annex III SBOM readiness"
+      },
+      "cyclonedxSbom": {
+        "type": "object",
+        "description": "Full machine-readable CycloneDX 1.5 SBOM JSON artifact"
+      }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "EU CRA SBOM & Domain Security Summary",
+      "transformation": {
+        "fields": [
+          "auditType",
+          "targetDomain",
+          "hasSpf",
+          "hasDmarcEnforce",
+          "plcHmiStack",
+          "cyclonedxSpecVersion",
+          "componentCount",
+          "euCraComplianceReady"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}
