@@ -1,0 +1,72 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "BahaTech RustMCP-Guard & EU CRA SBOM Compliance MCP Server",
+    "version": "1.2.2",
+    "description": "100% Pure Rust Standby Streamable-HTTP MCP Server (`/mcp`) for AI Agent DLP/Prompt-Injection Firewalling, EU 2023/1230 & Cyber Resilience Act (CRA) CycloneDX 1.5 Firmware SBOM generation, and Corporate SPF/DMARC Attack-Surface Auditing."
+  },
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "readinessProbe",
+        "summary": "Apify Standby readiness & server metadata probe",
+        "responses": {
+          "200": {
+            "description": "Server healthy and ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "service": { "type": "string" },
+                    "status": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "operationId": "mcpJsonRpc",
+        "summary": "Streamable-HTTP Model Context Protocol JSON-RPC 2.0 endpoint",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "jsonrpc": { "type": "string", "example": "2.0" },
+                  "id": { "type": "integer", "example": 1 },
+                  "method": { "type": "string", "example": "tools/call" },
+                  "params": { "type": "object" }
+                },
+                "required": ["jsonrpc", "method"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 MCP response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "jsonrpc": { "type": "string" },
+                    "id": { "type": "integer" },
+                    "result": { "type": "object" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

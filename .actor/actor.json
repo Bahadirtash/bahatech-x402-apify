@@ -10,5 +10,11 @@
   "input": "./input_schema.json",
   "dockerfile": "../Dockerfile",
   "usesStandbyMode": true,
-  "webServerMcpPath": "/mcp"
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Standby MCP Compliance & Security Server Output",
+    "properties": {}
+  }
 }
