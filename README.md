@@ -1,5 +1,30 @@
 # 🦀 BahaTech x402 & Apify Standby Compliance MCP Server (`100% Rust`)
 
+<!-- BAHATECH-MULTI-CHANNEL-START -->
+## Enterprise Offline License, Cloud API & AI Agent Endpoint
+
+- **Full Offline Lifetime License (`$0/mo`, zero cloud upload):** [CE-CyberOS (MakineShield) — EU 2023/1230 CRA PLC/HMI SBOM Studio — $249](https://omni.bahatechsoftware.com/ce-cyberos-machinery-cra-sbom.html)  
+  *Need all 14 compliance & cybersecurity suites + Chrome MV3 Extensions?* [Omni All-14 Master Pass — $499](https://omni.bahatechsoftware.com/#bundle)
+- **Hosted Cloud API (Pay-Per-Event, zero setup):** [Apify Store — `bahatech/bahatech-cyber-compliance-mcp`](https://apify.com/bahatech/bahatech-cyber-compliance-mcp)
+- **AI Agent Pay-Per-Call (`x402` v2 Base Mainnet USDC, PayAI Bazaar indexed):** [`https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app`](https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app)
+
+### Run as a CI/CD GitHub Action (`$0`)
+```yaml
+name: Compliance Check
+on: [push, pull_request]
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Bahadirtash/bahatech-cyber-compliance-mcp@v1
+        with:
+          target_domain: "example.com"
+          plc_hmi_stack: "Siemens S7-1500 PLC / CODESYS 3.5 / OpenSSL 3.0.13"
+```
+
+<!-- BAHATECH-MULTI-CHANNEL-END -->
+
 [![bahatech-x402-apify MCP server](https://glama.ai/mcp/servers/Bahadirtash/bahatech-x402-apify/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/bahatech-x402-apify)
 
 Unified 100% Pure Rust Streamable-HTTP Model Context Protocol (`POST /mcp`) server monetized simultaneously via **x402 v2 (`HTTP 402 Payment Required` on Base Mainnet USDC `eip155:8453`)** and **Apify Store Standby Pay-Per-Event (`80%` developer revenue share)**.

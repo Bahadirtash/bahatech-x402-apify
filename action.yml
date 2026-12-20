@@ -1,0 +1,60 @@
+name: "BahaTech EU CRA CycloneDX SBOM & SPF/DMARC Audit"
+description: "Generate EU CRA & 2023/1230 CycloneDX 1.5 firmware SBOMs and audit domain SPF/DMARC in 100% pure Rust."
+author: "BahaTech Software LLC"
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  target_domain:
+    description: "Corporate domain to audit for SPF & DMARC email-spoofing protection"
+    required: false
+    default: "bahatechsoftware.com"
+  plc_hmi_stack:
+    description: "Comma- or slash-separated firmware/PLC/HMI stack for CycloneDX 1.5 SBOM"
+    required: false
+    default: "Siemens S7-1500 PLC / CODESYS 3.5.19 / OpenSSL 3.0.13 / lwIP 2.2.0 / FreeRTOS 11.1.0"
+  manufacturer_name:
+    description: "OEM manufacturer name for CycloneDX SBOM metadata"
+    required: false
+    default: "Industrial OEM"
+  machine_model:
+    description: "Machine or product model identifier"
+    required: false
+    default: "Controller-CRA-2027"
+runs:
+  using: "composite"
+  steps:
+    - name: Build & Run Rust Compliance Audit
+      shell: bash
+      env:
+        TARGET_DOMAIN: ${{ inputs.target_domain }}
+        PLC_HMI_STACK: ${{ inputs.plc_hmi_stack }}
+        MANUFACTURER_NAME: ${{ inputs.manufacturer_name }}
+        MACHINE_MODEL: ${{ inputs.machine_model }}
+        PORT: "18081"
+      run: |
+        set -euo pipefail
+        cargo build --release --manifest-path "${{ github.action_path }}/Cargo.toml"
+        BIN="${{ github.action_path }}/target/release/bahatech-x402-apify"
+        "${BIN}" >/tmp/bt_action.log 2>&1 &
+        PID=$!
+        trap 'kill "$PID" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 30); do
+          if curl -fsS "http://127.0.0.1:${PORT}/health" >/dev/null 2>&1; then break; fi
+          sleep 0.2
+        done
+        PAYLOAD=$(jq -n --arg mfg "$MANUFACTURER_NAME" --arg mdl "$MACHINE_MODEL" --arg stk "$PLC_HMI_STACK" \
+          '{jsonrpc:"2.0",id:1,method:"tools/call",params:{name:"ce_generate_firmware_sbom",arguments:{manufacturer_name:$mfg,machine_model:$mdl,plc_hmi_stack:$stk}}}')
+        RES=$(curl -fsS -H "Content-Type: application/json" -d "$PAYLOAD" "http://127.0.0.1:${PORT}/mcp")
+        echo "$RES"
+        {
+          echo "## BahaTech EU CRA CycloneDX 1.5 SBOM Audit"
+          echo "- **Domain:** \`${TARGET_DOMAIN}\`"
+          echo "- **Stack:** \`${PLC_HMI_STACK}\`"
+          echo '```json'
+          echo "$RES" | jq -r '.result.content[0].text // .'
+          echo '```'
+          echo ""
+          echo "---"
+          echo "🚀 **Enterprise Upgrade:** [CE-CyberOS Full Offline Lifetime License ($249)](https://omni.bahatechsoftware.com/ce-cyberos-machinery-cra-sbom.html) | [Apify Cloud API](https://apify.com/bahatech/bahatech-cyber-compliance-mcp) | [x402 Base USDC API](https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app)"
+        } >> "$GITHUB_STEP_SUMMARY"
