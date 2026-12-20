@@ -17,7 +17,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: Bahadirtash/bahatech-cyber-compliance-mcp@v1
+      - uses: Bahadirtash/bahatech-x402-apify@v1
         with:
           target_domain: "example.com"
           plc_hmi_stack: "Siemens S7-1500 PLC / CODESYS 3.5 / OpenSSL 3.0.13"
