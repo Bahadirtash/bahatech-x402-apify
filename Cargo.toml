@@ -7,6 +7,11 @@ edition = "2021"
 license = "MIT"
 description = "100% Rust Streamable-HTTP MCP Server monetized via BOTH Coinbase/Cloudflare x402 v2 HTTP-402 USDC Micropayments AND Apify Store Standby Pay-Per-Event (actor-runs/:runId/charge)."
 authors = ["BahaTech Software LLC <admin@bahatechsoftware.com>"]
+repository = "https://github.com/Bahadirtash/bahatech-x402-apify"
+homepage = "https://omni.bahatechsoftware.com"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["mcp", "x402", "sbom", "security", "compliance"]
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
