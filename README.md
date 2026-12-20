@@ -77,3 +77,17 @@ Connect any MCP client (Claude Code, Cursor, Windsurf, x402-fetch, Coinbase Agen
 
 ## License
 MIT — Built by [BahaTech Software LLC](https://omni.bahatechsoftware.com/).
+
+<!-- BAHATECH-ECOSYSTEM-START -->
+
+## Official Packages, Extensions & Pro License
+
+- **crates.io (100% Pure Rust CLI):** `cargo install bahatech-x402-apify` — [https://crates.io/crates/bahatech-x402-apify](https://crates.io/crates/bahatech-x402-apify)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/bahatech-x402-apify](https://glama.ai/mcp/servers/@Bahadirtash/bahatech-x402-apify)
+- **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/](https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/)
+- **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/namespace/bahatech](https://open-vsx.org/namespace/bahatech)
+- **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
+- **Interactive Compliance Guide:** [https://omni.bahatechsoftware.com/guides/x402-rust-mcp-pay-per-call-usdc-guide.html](https://omni.bahatechsoftware.com/guides/x402-rust-mcp-pay-per-call-usdc-guide.html)
+- **Instant Pro / Master Pass License (Polar.sh — Card / Apple Pay / Google Pay):** [Buy via Polar.sh](https://buy.polar.sh/polar_cl_5yxTbK6aQ8tbawReNw0H5ugFxXFUJW78Yc8uG114aSU) • [All 15 Suites Storefront](https://omni.bahatechsoftware.com)
+
+<!-- BAHATECH-ECOSYSTEM-END -->
