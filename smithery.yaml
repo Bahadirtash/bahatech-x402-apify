@@ -1,0 +1,8 @@
+# Smithery.ai remote MCP configuration for bahatech-x402-apify
+startCommand:
+  type: "http"
+  configSchema:
+    type: "object"
+    properties: {}
+# Remote Streamable HTTP endpoint: https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp
+# Description: Zero-cloud 100% Rust EU CRA CycloneDX 1.5 SBOM, ETBIS 2027, IBAN Mod-97, SPF/DMARC & MCP DLP server
